@@ -215,17 +215,29 @@ INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id
 /* Create Grade Relations */
 
 -- example grades: INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
---                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85)
+--                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85);
 
 -- Grades for CS321 (1)
 
 -- (Student 1001) (enrollment 1001)
--- Homework 1 (80%)
+-- Homework 1 (85%)
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85);
 -- Homework 2 (60%)
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 2', 60);
 -- Project 1 (80%)
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Project 1', 80);
 -- Project 2 (90%)
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Project 2', 90);
 -- Project 3 (100%)
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Project 3', 100);
 -- Final (100%)
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Final Exam', 100);
 
 -- (Student 1002) (enrollment 1002)
 -- Homework 1 (100%)
