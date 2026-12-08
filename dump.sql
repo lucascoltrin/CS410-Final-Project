@@ -12,34 +12,34 @@
 
 /* Define 10 Students */
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1001, 'riordindupree.@boisestate.edu', 'Riordin', "DuPree");
+    VALUES (1001, 'riordindupree', 'Riordin', 'DuPree');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1002, 'lucascoltrin.@boisestate.edu', 'Lucas', "Coltrin");
+    VALUES (1002, 'lucascoltrin', 'Lucas', 'Coltrin');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1003, 'jodiojoestar.@boisestate.edu', 'Jodio', "Joestar");
+    VALUES (1003, 'johnrod', 'John', 'Rod');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1004, 'jodiojoestar.@boisestate.edu', 'Jodio', "Joestar");
+    VALUES (1004, 'jodiojoestar', 'Jodio', 'Joestar');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1005, 'dragonajoestar.@boisestate.edu', 'Dragona', "Joestar");
+    VALUES (1005, 'dragonajoestar', 'Dragona', 'Joestar');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1006, 'usagialohaoe.@boisestate.edu', 'Usagi', "Alohaoe");
+    VALUES (1006, 'usagialohaoe', 'Usagi', 'Alohaoe');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1007, 'pacolaburantes.@boisestate.edu', 'Paco', "Laburantes");
+    VALUES (1007, 'pacolaburantes', 'Paco', 'Laburantes');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1008, 'charmingman.@boisestate.edu', 'Charming', "Man");
+    VALUES (1008, 'charmingman', 'Charming', 'Man');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1009, 'haccahowler.@boisestate.edu', 'Hacca', "Howler");
+    VALUES (1009, 'haccahowler', 'Hacca', 'Howler');
 INSERT INTO STUDENT (student_id, username, last_name, first_name)
-    VALUES (1010, 'bobbyjean.@boisestate.edu', 'Bobby', "Jean");
+    VALUES (1010, 'bobbyjean', 'Bobby', 'Jean');
 
 /* Define 3 Classes */
-INSERT INTO CLASS (course_number, term, section_number, description)
+INSERT INTO CLASS (course_num, term, section_number, description)
     VALUES ('CS321', 'SPRI2026', 1, 'Data Structures');
-INSERT INTO CLASS (course_number, term, section_number, description)
+INSERT INTO CLASS (course_num, term, section_number, description)
     VALUES ('CS321', 'SPRI2026', 2, 'Data Structures');
-INSERT INTO CLASS (course_number, term, section_number, description)
+INSERT INTO CLASS (course_num, term, section_number, description)
     VALUES ('CS410', 'FALL2026', 1, 'Databases');
-INSERT INTO CLASS (course_number, term, section_number, description)
+INSERT INTO CLASS (course_num, term, section_number, description)
     VALUES ('CS510', 'FALL2026', 1, 'Databases'); 
 
 
@@ -52,39 +52,39 @@ INSERT INTO CLASS (course_number, term, section_number, description)
  *  - Participation
 */
 -- CS 321 (1)
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS321', 'SPRI2026', 1, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS321', 'SPRI2026', 1, 'Project', 0.30);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS321', 'SPRI2026', 1, 'Exam', 0.40);
 
 -- CS 321 (2)
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS321', 'SPRI2026', 2, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS321', 'SPRI2026', 2, 'Project', 0.30);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS321', 'SPRI2026', 2, 'Exam', 0.40);
 
 -- CS 410
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Project', 0.15);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Exam', 0.50);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Participation', 0.05);
 
 -- CS 510
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Project', 0.15);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Exam', 0.50);
-INSERT INTO CATEGORY (course_number, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Participation', 0.05);
 
 /* Define Assignments for each of the different categories of assignments */
@@ -163,7 +163,244 @@ INSERT INTO ASSIGNMENT (course_num, term, section_num, name, category_name, desc
 INSERT INTO ASSIGNMENT (course_num, term, section_num, name, category_name, description, max_points)
     VALUES ('CS510', 'FALL2026', 1, 'Participation', 'Participation', 'Graded By Attendance', 100);
 
--- Create Enrollment Relation
+/* Create Enrollment Relation */
+-- CS321 (1) enrollment
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1001, 'CS321', 'SPRI2026', 1, 1001);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1002, 'CS321', 'SPRI2026', 1, 1002);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1003, 'CS321', 'SPRI2026', 1, 1003);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1004, 'CS321', 'SPRI2026', 1, 1004);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1005, 'CS321', 'SPRI2026', 1, 1005);
 
+-- CS321 (2) enrollment
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1006, 'CS321', 'SPRI2026', 2, 1006);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1007, 'CS321', 'SPRI2026', 2, 1007);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1008, 'CS321', 'SPRI2026', 2, 1008);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1009, 'CS321', 'SPRI2026', 2, 1009);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1010, 'CS321', 'SPRI2026', 2, 1010);
 
--- Create Grade Relations
+-- CS410 enrollment
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1011, 'CS410', 'FALL2026', 1, 1001);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1012, 'CS410', 'FALL2026', 1, 1002);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1013, 'CS410', 'FALL2026', 1, 1003);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1014, 'CS410', 'FALL2026', 1, 1004);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1015, 'CS410', 'FALL2026', 1, 1005);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1016, 'CS410', 'FALL2026', 1, 1006);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1017, 'CS410', 'FALL2026', 1, 1007);
+
+-- CS510 enrollment
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1018, 'CS510', 'FALL2026', 1, 1008);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1019, 'CS510', 'FALL2026', 1, 1009);
+INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
+    VALUES (1020, 'CS510', 'FALL2026', 1, 1010);
+
+/* Create Grade Relations */
+
+-- example grades: INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
+--                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85)
+
+-- Grades for CS321 (1)
+
+-- (Student 1001) (enrollment 1001)
+-- Homework 1 (80%)
+-- Homework 2 (60%)
+-- Project 1 (80%)
+-- Project 2 (90%)
+-- Project 3 (100%)
+-- Final (100%)
+
+-- (Student 1002) (enrollment 1002)
+-- Homework 1 (100%)
+-- Homework 2 (100%)
+-- Project 1 (100%)
+-- Project 2 (100%)
+-- Project 3 (100%)
+-- Final (100%)
+
+-- (Student 1003) (enrollment 1003)
+-- Homework 1 (100%)
+-- Homework 2 (Missing)
+-- Project 1 (80%)
+-- Project 2 (20%)
+-- Project 3 (30%)
+-- Final (60%)
+
+-- (Student 1004) (enrollment 1004)
+-- Homework 1 (100%)
+-- Homework 2 (Missing)
+-- Project 1 (Missing)
+-- Project 2 (100%)
+-- Project 3 (70%)
+-- Final (80%)
+
+-- (Student 1005) (enrollment 1005)
+-- Homework 1 (100%)
+-- Homework 2 (100%)
+-- Project 1 (30%)
+-- Project 2 (90%)
+-- Project 3 (60%)
+-- Final (100%)
+
+-- Grades for CS321 (2)
+
+-- (Student 1006) (enrollment 1006)
+-- Homework 1 (100%)
+-- Homework 2 (90%)
+-- Project 1 (100%)
+-- Project 2 (90%)
+-- Project 3 (100%)
+-- Final (100%)
+
+-- (Student 1007) (enrollment 1007)
+-- Homework 1 (90%)
+-- Homework 2 (100%)
+-- Project 1 (Missing)
+-- Project 2 (Missing)
+-- Project 3 (100%)
+-- Final (90%)
+
+-- (Student 1008) (enrollment 1008)
+-- Homework 1 (80%)
+-- Homework 2 (100%)
+-- Project 1 (Missing)
+-- Project 2 (100%)
+-- Project 3 (80%)
+-- Final (30%)
+
+-- (Student 1009) (enrollment 1009)
+-- Homework 1 (20%)
+-- Homework 2 (90%)
+-- Project 1 (100%)
+-- Project 2 (100%)
+-- Project 3 (80%)
+-- Final (90%)
+
+-- (Student 1010) (enrollment 1010)
+-- Homework 1 (90%)
+-- Homework 2 (90%)
+-- Project 1 (100%)
+-- Project 2 (100%)
+-- Project 3 (90%)
+-- Final (90%)
+
+-- Grades for CS410
+
+-- (Student 1001) (enrollment 1011)
+-- Homework 1 (100%)
+-- Homework 2 (90%)
+-- Homework 3 (90%)
+-- Exam 1 (80%)
+-- Exam 2 (90%)
+-- Final (80%)
+-- Project (100%)
+-- Participation (100%)
+
+-- (Student 1002) (enrollment 1012)
+-- Homework 1 (100%)
+-- Homework 2 (100%)
+-- Homework 3 (100%)
+-- Exam 1 (100%)
+-- Exam 2 (100%)
+-- Final (100%)
+-- Project (100%)
+-- Participation (100%)
+
+-- (Student 1003) (enrollment 1013)
+-- Homework 1 (100%)
+-- Homework 2 (100%)
+-- Homework 3 (80%)
+-- Exam 1 (100%)
+-- Exam 2 (20%)
+-- Final (60%)
+-- Project (100%)
+-- Participation (Missing)
+
+-- (Student 1004) (enrollment 1014)
+-- Homework 1 (80%)
+-- Homework 2 (100%)
+-- Homework 3 (100%)
+-- Exam 1 (100%)
+-- Exam 2 (50%)
+-- Final (30%)
+-- Project (100%)
+-- Participation (Missing)
+
+-- (Student 1005) (enrollment 1015)
+-- Homework 1 (80%)
+-- Homework 2 (100%)
+-- Homework 3 (90%)
+-- Exam 1 (90%)
+-- Exam 2 (100%)
+-- Final (Missing)
+-- Project (90%)
+-- Participation
+
+-- (Student 1006) (enrollment 1016)
+-- Homework 1 (90%)
+-- Homework 2 (100%)
+-- Homework 3 (100%)
+-- Exam 1 (Missing)
+-- Exam 2 (Missing)
+-- Final (40%)
+-- Project (90%)
+-- Participation (100%)
+
+-- (Student 1007) (enrollment 1017)
+-- Homework 1 (Missing)
+-- Homework 2 (20%)
+-- Homework 3 (80%)
+-- Exam 1 (100%)
+-- Exam 2 (100%)
+-- Final (60%)
+-- Project (90%)
+-- Participation (Missing)
+
+-- Grades for CS510
+
+-- (Student 1008) (enrollment 1018)
+-- Homework 1 (60%)
+-- Homework 2 (Missing)
+-- Homework 3 (80%)
+-- Exam 1 (100%)
+-- Exam 2 (60%)
+-- Final (100%)
+-- Project (Not Attempted)
+-- Participation (50%)
+
+-- (Student 1009) (enrollment 1019)
+-- Homework 1 (100%)
+-- Homework 2 (100%)
+-- Homework 3 (100%)
+-- Exam 1 (60%)
+-- Exam 2 (60%)
+-- Final (90%)
+-- Project (Not Attempted)
+-- Participation (90%)
+
+-- (Student 1010) (enrollment 1020)
+-- Homework 1 (90%)
+-- Homework 2 (90%)
+-- Homework 3 (90%)
+-- Exam 1 (90%)
+-- Exam 2 (90%)
+-- Final (Missing)
+-- Project (Not Attempted)
+-- Participation (90%)
