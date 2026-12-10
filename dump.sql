@@ -1,5 +1,5 @@
-/* 
- * A mysqldump of your database with realistic sample data. 
+/*
+ * A mysqldump of your database with realistic sample data.
  * File Contains:
  * - At least three classes across at least two terms, one of
  *   which is this class with plausible categories and assignments;
@@ -33,14 +33,14 @@ INSERT INTO STUDENT (student_id, username, last_name, first_name)
     VALUES (1010, 'bobbyjean', 'Bobby', 'Jean');
 
 /* Define 3 Classes */
-INSERT INTO CLASS (course_num, term, section_number, description)
+INSERT INTO CLASS (course_number, term, section_number, description)
     VALUES ('CS321', 'SPRI2026', 1, 'Data Structures');
-INSERT INTO CLASS (course_num, term, section_number, description)
+INSERT INTO CLASS (course_number, term, section_number, description)
     VALUES ('CS321', 'SPRI2026', 2, 'Data Structures');
-INSERT INTO CLASS (course_num, term, section_number, description)
+INSERT INTO CLASS (course_number, term, section_number, description)
     VALUES ('CS410', 'FALL2026', 1, 'Databases');
-INSERT INTO CLASS (course_num, term, section_number, description)
-    VALUES ('CS510', 'FALL2026', 1, 'Databases'); 
+INSERT INTO CLASS (course_number, term, section_number, description)
+    VALUES ('CS510', 'FALL2026', 1, 'Databases');
 
 
 /*
@@ -52,39 +52,39 @@ INSERT INTO CLASS (course_num, term, section_number, description)
  *  - Participation
 */
 -- CS 321 (1)
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS321', 'SPRI2026', 1, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS321', 'SPRI2026', 1, 'Project', 0.30);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS321', 'SPRI2026', 1, 'Exam', 0.40);
 
 -- CS 321 (2)
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS321', 'SPRI2026', 2, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS321', 'SPRI2026', 2, 'Project', 0.30);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS321', 'SPRI2026', 2, 'Exam', 0.40);
 
 -- CS 410
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Project', 0.15);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Exam', 0.50);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS410', 'FALL2026', 1, 'Participation', 0.05);
 
 -- CS 510
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Homework', 0.30);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Project', 0.15);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Exam', 0.50);
-INSERT INTO CATEGORY (course_num, term, section_number, name, weight)
+INSERT INTO CATEGORY (course_num, term, section_num, name, weight)
     VALUES ('CS510', 'FALL2026', 1, 'Participation', 0.05);
 
 /* Define Assignments for each of the different categories of assignments */
@@ -212,207 +212,126 @@ INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id
 INSERT INTO ENROLLMENT (enrollment_id, course_num, term, section_num, student_id)
     VALUES (1020, 'CS510', 'FALL2026', 1, 1010);
 
-/* Create Grade Relations */
-
--- example grades: INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
---                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85);
-
--- Grades for CS321 (1)
-
--- (Student 1001) (enrollment 1001)
--- Homework 1 (85%)
-INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
-                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85);
--- Homework 2 (60%)
-INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
-                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Homework 2', 60);
--- Project 1 (80%)
-INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
-                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Project 1', 80);
--- Project 2 (90%)
-INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
-                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Project 2', 90);
--- Project 3 (100%)
-INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
-                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Project 3', 100);
--- Final (100%)
-INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points)
-                     VALUES (1001, 'CS321', 'SPRI2026', 1, 'Final Exam', 100);
-
--- (Student 1002) (enrollment 1002)
--- Homework 1 (100%)
--- Homework 2 (100%)
--- Project 1 (100%)
--- Project 2 (100%)
--- Project 3 (100%)
--- Final (100%)
-
--- (Student 1003) (enrollment 1003)
--- Homework 1 (100%)
--- Homework 2 (Missing)
--- Project 1 (80%)
--- Project 2 (20%)
--- Project 3 (30%)
--- Final (60%)
-
--- (Student 1004) (enrollment 1004)
--- Homework 1 (100%)
--- Homework 2 (Missing)
--- Project 1 (Missing)
--- Project 2 (100%)
--- Project 3 (70%)
--- Final (80%)
-
--- (Student 1005) (enrollment 1005)
--- Homework 1 (100%)
--- Homework 2 (100%)
--- Project 1 (30%)
--- Project 2 (90%)
--- Project 3 (60%)
--- Final (100%)
-
--- Grades for CS321 (2)
-
--- (Student 1006) (enrollment 1006)
--- Homework 1 (100%)
--- Homework 2 (90%)
--- Project 1 (100%)
--- Project 2 (90%)
--- Project 3 (100%)
--- Final (100%)
-
--- (Student 1007) (enrollment 1007)
--- Homework 1 (90%)
--- Homework 2 (100%)
--- Project 1 (Missing)
--- Project 2 (Missing)
--- Project 3 (100%)
--- Final (90%)
-
--- (Student 1008) (enrollment 1008)
--- Homework 1 (80%)
--- Homework 2 (100%)
--- Project 1 (Missing)
--- Project 2 (100%)
--- Project 3 (80%)
--- Final (30%)
-
--- (Student 1009) (enrollment 1009)
--- Homework 1 (20%)
--- Homework 2 (90%)
--- Project 1 (100%)
--- Project 2 (100%)
--- Project 3 (80%)
--- Final (90%)
-
--- (Student 1010) (enrollment 1010)
--- Homework 1 (90%)
--- Homework 2 (90%)
--- Project 1 (100%)
--- Project 2 (100%)
--- Project 3 (90%)
--- Final (90%)
-
--- Grades for CS410
-
--- (Student 1001) (enrollment 1011)
--- Homework 1 (100%)
--- Homework 2 (90%)
--- Homework 3 (90%)
--- Exam 1 (80%)
--- Exam 2 (90%)
--- Final (80%)
--- Project (100%)
--- Participation (100%)
-
--- (Student 1002) (enrollment 1012)
--- Homework 1 (100%)
--- Homework 2 (100%)
--- Homework 3 (100%)
--- Exam 1 (100%)
--- Exam 2 (100%)
--- Final (100%)
--- Project (100%)
--- Participation (100%)
-
--- (Student 1003) (enrollment 1013)
--- Homework 1 (100%)
--- Homework 2 (100%)
--- Homework 3 (80%)
--- Exam 1 (100%)
--- Exam 2 (20%)
--- Final (60%)
--- Project (100%)
--- Participation (Missing)
-
--- (Student 1004) (enrollment 1014)
--- Homework 1 (80%)
--- Homework 2 (100%)
--- Homework 3 (100%)
--- Exam 1 (100%)
--- Exam 2 (50%)
--- Final (30%)
--- Project (100%)
--- Participation (Missing)
-
--- (Student 1005) (enrollment 1015)
--- Homework 1 (80%)
--- Homework 2 (100%)
--- Homework 3 (90%)
--- Exam 1 (90%)
--- Exam 2 (100%)
--- Final (Missing)
--- Project (90%)
--- Participation
-
--- (Student 1006) (enrollment 1016)
--- Homework 1 (90%)
--- Homework 2 (100%)
--- Homework 3 (100%)
--- Exam 1 (Missing)
--- Exam 2 (Missing)
--- Final (40%)
--- Project (90%)
--- Participation (100%)
-
--- (Student 1007) (enrollment 1017)
--- Homework 1 (Missing)
--- Homework 2 (20%)
--- Homework 3 (80%)
--- Exam 1 (100%)
--- Exam 2 (100%)
--- Final (60%)
--- Project (90%)
--- Participation (Missing)
-
--- Grades for CS510
-
--- (Student 1008) (enrollment 1018)
--- Homework 1 (60%)
--- Homework 2 (Missing)
--- Homework 3 (80%)
--- Exam 1 (100%)
--- Exam 2 (60%)
--- Final (100%)
--- Project (Not Attempted)
--- Participation (50%)
-
--- (Student 1009) (enrollment 1019)
--- Homework 1 (100%)
--- Homework 2 (100%)
--- Homework 3 (100%)
--- Exam 1 (60%)
--- Exam 2 (60%)
--- Final (90%)
--- Project (Not Attempted)
--- Participation (90%)
-
--- (Student 1010) (enrollment 1020)
--- Homework 1 (90%)
--- Homework 2 (90%)
--- Homework 3 (90%)
--- Exam 1 (90%)
--- Exam 2 (90%)
--- Final (Missing)
--- Project (Not Attempted)
--- Participation (90%)
+-- Missing and unattempted work has no grade row
+INSERT INTO GRADES (enrollment_id, course_num, term, section_num, name, points) VALUES
+    (1001, 'CS321', 'SPRI2026', 1, 'Homework 1', 85.00),
+    (1001, 'CS321', 'SPRI2026', 1, 'Homework 2', 60.00),
+    (1001, 'CS321', 'SPRI2026', 1, 'Project 1', 80.00),
+    (1001, 'CS321', 'SPRI2026', 1, 'Project 2', 90.00),
+    (1001, 'CS321', 'SPRI2026', 1, 'Project 3', 100.00),
+    (1001, 'CS321', 'SPRI2026', 1, 'Final Exam', 100.00),
+    (1002, 'CS321', 'SPRI2026', 1, 'Homework 1', 100.00),
+    (1002, 'CS321', 'SPRI2026', 1, 'Homework 2', 100.00),
+    (1002, 'CS321', 'SPRI2026', 1, 'Project 1', 100.00),
+    (1002, 'CS321', 'SPRI2026', 1, 'Project 2', 100.00),
+    (1002, 'CS321', 'SPRI2026', 1, 'Project 3', 100.00),
+    (1002, 'CS321', 'SPRI2026', 1, 'Final Exam', 100.00),
+    (1003, 'CS321', 'SPRI2026', 1, 'Homework 1', 100.00),
+    (1003, 'CS321', 'SPRI2026', 1, 'Project 1', 80.00),
+    (1003, 'CS321', 'SPRI2026', 1, 'Project 2', 20.00),
+    (1003, 'CS321', 'SPRI2026', 1, 'Project 3', 30.00),
+    (1003, 'CS321', 'SPRI2026', 1, 'Final Exam', 60.00),
+    (1004, 'CS321', 'SPRI2026', 1, 'Homework 1', 100.00),
+    (1004, 'CS321', 'SPRI2026', 1, 'Project 2', 100.00),
+    (1004, 'CS321', 'SPRI2026', 1, 'Project 3', 70.00),
+    (1004, 'CS321', 'SPRI2026', 1, 'Final Exam', 80.00),
+    (1005, 'CS321', 'SPRI2026', 1, 'Homework 1', 100.00),
+    (1005, 'CS321', 'SPRI2026', 1, 'Homework 2', 100.00),
+    (1005, 'CS321', 'SPRI2026', 1, 'Project 1', 30.00),
+    (1005, 'CS321', 'SPRI2026', 1, 'Project 2', 90.00),
+    (1005, 'CS321', 'SPRI2026', 1, 'Project 3', 60.00),
+    (1005, 'CS321', 'SPRI2026', 1, 'Final Exam', 100.00),
+    (1006, 'CS321', 'SPRI2026', 2, 'Homework 1', 100.00),
+    (1006, 'CS321', 'SPRI2026', 2, 'Homework 2', 90.00),
+    (1006, 'CS321', 'SPRI2026', 2, 'Project 1', 100.00),
+    (1006, 'CS321', 'SPRI2026', 2, 'Project 2', 90.00),
+    (1006, 'CS321', 'SPRI2026', 2, 'Project 3', 100.00),
+    (1006, 'CS321', 'SPRI2026', 2, 'Final Exam', 100.00),
+    (1007, 'CS321', 'SPRI2026', 2, 'Homework 1', 90.00),
+    (1007, 'CS321', 'SPRI2026', 2, 'Homework 2', 100.00),
+    (1007, 'CS321', 'SPRI2026', 2, 'Project 3', 100.00),
+    (1007, 'CS321', 'SPRI2026', 2, 'Final Exam', 90.00),
+    (1008, 'CS321', 'SPRI2026', 2, 'Homework 1', 80.00),
+    (1008, 'CS321', 'SPRI2026', 2, 'Homework 2', 100.00),
+    (1008, 'CS321', 'SPRI2026', 2, 'Project 2', 100.00),
+    (1008, 'CS321', 'SPRI2026', 2, 'Project 3', 80.00),
+    (1008, 'CS321', 'SPRI2026', 2, 'Final Exam', 30.00),
+    (1009, 'CS321', 'SPRI2026', 2, 'Homework 1', 20.00),
+    (1009, 'CS321', 'SPRI2026', 2, 'Homework 2', 90.00),
+    (1009, 'CS321', 'SPRI2026', 2, 'Project 1', 100.00),
+    (1009, 'CS321', 'SPRI2026', 2, 'Project 2', 100.00),
+    (1009, 'CS321', 'SPRI2026', 2, 'Project 3', 80.00),
+    (1009, 'CS321', 'SPRI2026', 2, 'Final Exam', 90.00),
+    (1010, 'CS321', 'SPRI2026', 2, 'Homework 1', 90.00),
+    (1010, 'CS321', 'SPRI2026', 2, 'Homework 2', 90.00),
+    (1010, 'CS321', 'SPRI2026', 2, 'Project 1', 100.00),
+    (1010, 'CS321', 'SPRI2026', 2, 'Project 2', 100.00),
+    (1010, 'CS321', 'SPRI2026', 2, 'Project 3', 90.00),
+    (1010, 'CS321', 'SPRI2026', 2, 'Final Exam', 90.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Homework 1 ER Diagrams', 90.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 90.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 90.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Midterm 1 Exam', 80.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Midterm 2 Exam', 81.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Final Exam', 160.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 100.00),
+    (1011, 'CS410', 'FALL2026', 1, 'Participation', 100.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Homework 1 ER Diagrams', 90.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 100.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 100.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Midterm 1 Exam', 100.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Midterm 2 Exam', 90.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Final Exam', 200.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 100.00),
+    (1012, 'CS410', 'FALL2026', 1, 'Participation', 100.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Homework 1 ER Diagrams', 90.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 100.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 80.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Midterm 1 Exam', 100.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Midterm 2 Exam', 18.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Final Exam', 120.00),
+    (1013, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 100.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Homework 1 ER Diagrams', 72.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 100.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 100.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Midterm 1 Exam', 100.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Midterm 2 Exam', 45.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Final Exam', 60.00),
+    (1014, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 100.00),
+    (1015, 'CS410', 'FALL2026', 1, 'Homework 1 ER Diagrams', 72.00),
+    (1015, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 100.00),
+    (1015, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 90.00),
+    (1015, 'CS410', 'FALL2026', 1, 'Midterm 1 Exam', 90.00),
+    (1015, 'CS410', 'FALL2026', 1, 'Midterm 2 Exam', 90.00),
+    (1015, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 90.00),
+    (1016, 'CS410', 'FALL2026', 1, 'Homework 1 ER Diagrams', 81.00),
+    (1016, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 100.00),
+    (1016, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 100.00),
+    (1016, 'CS410', 'FALL2026', 1, 'Final Exam', 80.00),
+    (1016, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 90.00),
+    (1016, 'CS410', 'FALL2026', 1, 'Participation', 100.00),
+    (1017, 'CS410', 'FALL2026', 1, 'Homework 2 Charity Database', 20.00),
+    (1017, 'CS410', 'FALL2026', 1, 'Homework 3 Normalization', 80.00),
+    (1017, 'CS410', 'FALL2026', 1, 'Midterm 1 Exam', 100.00),
+    (1017, 'CS410', 'FALL2026', 1, 'Midterm 2 Exam', 90.00),
+    (1017, 'CS410', 'FALL2026', 1, 'Final Exam', 120.00),
+    (1017, 'CS410', 'FALL2026', 1, 'Gradebook Manager', 90.00),
+    (1018, 'CS510', 'FALL2026', 1, 'Homework 1 ER Diagrams', 54.00),
+    (1018, 'CS510', 'FALL2026', 1, 'Homework 3 Normalization', 88.00),
+    (1018, 'CS510', 'FALL2026', 1, 'Midterm 1 Exam', 100.00),
+    (1018, 'CS510', 'FALL2026', 1, 'Midterm 2 Exam', 54.00),
+    (1018, 'CS510', 'FALL2026', 1, 'Final Exam', 200.00),
+    (1018, 'CS510', 'FALL2026', 1, 'Participation', 50.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Homework 1 ER Diagrams', 90.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Homework 2 Charity Database', 100.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Homework 3 Normalization', 110.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Midterm 1 Exam', 60.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Midterm 2 Exam', 54.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Final Exam', 180.00),
+    (1019, 'CS510', 'FALL2026', 1, 'Participation', 90.00),
+    (1020, 'CS510', 'FALL2026', 1, 'Homework 1 ER Diagrams', 81.00),
+    (1020, 'CS510', 'FALL2026', 1, 'Homework 2 Charity Database', 90.00),
+    (1020, 'CS510', 'FALL2026', 1, 'Homework 3 Normalization', 99.00),
+    (1020, 'CS510', 'FALL2026', 1, 'Midterm 1 Exam', 90.00),
+    (1020, 'CS510', 'FALL2026', 1, 'Midterm 2 Exam', 81.00),
+    (1020, 'CS510', 'FALL2026', 1, 'Participation', 90.00);

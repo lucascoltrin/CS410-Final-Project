@@ -61,6 +61,9 @@ final class CommandShell {
             case "add-category" -> addCategory(args);
             case "add-assignment" -> addAssignment(args);
             case "add-student" -> addStudent(args);
+            case "show-categories", "show-assignments", "show-students", "gradebook" -> showReport(command, args);
+            case "grade" -> grade(args);
+            case "student-grades" -> studentGrades(args);
             default -> throw new IllegalArgumentException("unknown command '"+args.get(0)+"'; type help");
         }
         return true;
@@ -89,8 +92,8 @@ final class CommandShell {
         List<Gradebook.ClassInfo> matches=gradebook.findClasses(a.get(1),term,section);
         if(matches.isEmpty()) throw new IllegalArgumentException("no matching class");
         if(term==null) {
-            String newestTerm=matches.get(0).term();
-            matches=matches.stream().filter(c->c.term().equals(newestTerm)).toList();
+            int newestTerm = matches.stream().mapToInt(c -> termOrder(c.term())).max().orElseThrow();
+            matches = matches.stream().filter(c -> termOrder(c.term()) == newestTerm).toList();
         }
         if(matches.size()>1) {
             output.println("error: selection is ambiguous; candidates:");
@@ -129,14 +132,155 @@ final class CommandShell {
         if(warning!=null) output.println(warning); output.println("enrolled student "+a.get(1));
     }
 
-    //Prints the commands supported by the shell
+    //Orders common term labels such as Fa26 and FALL2026 by year and season
+    private static int termOrder(String term) {
+        var match = java.util.regex.Pattern.compile("(?i)(sp(?:ri(?:ng)?)?|su(?:mm(?:er)?)?|fa(?:ll)?|wi(?:nt(?:er)?)?)([0-9]{2}|[0-9]{4})").matcher(term);
+        if (!match.matches()) {
+            return -1;
+        }
+        int year = Integer.parseInt(match.group(2));
+        if (match.group(2).length() == 2) {
+            year += 2000;
+        }
+        int season = switch (match.group(1).substring(0, 2).toLowerCase(java.util.Locale.ROOT)) {
+            case "sp" -> 1;
+            case "su" -> 2;
+            case "fa" -> 3;
+            default -> 0;
+        };
+        return year * 4 + season;
+    }
+
+    //Displays class categories, assignments, students or grade totals
+    private void showReport(String command, List<String> args) throws SQLException {
+        String filter = null;
+        if (command.equals("show-students")) {
+            if (args.size() > 2) {
+                throw new IllegalArgumentException("usage: show-students [<string>]");
+            }
+            filter = args.size() == 2 ? args.get(1) : "";
+        } else {
+            requireCount(args, 1, command);
+        }
+        Gradebook.ClassInfo selected = requireSelected();
+        switch (command) {
+            case "show-categories" -> printTable(
+                    gradebook.report(Gradebook.CATEGORIES, selected, null), "CATEGORY", "WEIGHT", "PERCENT");
+            case "show-students" -> printTable(
+                    gradebook.report(Gradebook.STUDENTS, selected, filter), "USERNAME", "ID", "LAST", "FIRST");
+            case "gradebook" -> printTable(
+                    gradebook.report(Gradebook.GRADEBOOK, selected, null), "USERNAME", "ID", "LAST", "FIRST", "TOTAL", "ATTEMPTED");
+            case "show-assignments" -> {
+                String category = null;
+                List<String[]> assignments = gradebook.report(Gradebook.ASSIGNMENTS, selected, null);
+                List<String[]> group = new ArrayList<>();
+                for (String[] row : assignments) {
+                    if (!row[0].equals(category)) {
+                        if (category != null) {
+                            printTable(group, "ASSIGNMENT", "POINTS", "DESCRIPTION");
+                            group.clear();
+                        }
+                        category = row[0];
+                        output.printf("%s (%s possible points)%n", category, row[4]);
+                    }
+                    if (row[1] != null) {
+                        group.add(new String[]{row[1], row[2], row[3]});
+                    }
+                }
+                printTable(group, "ASSIGNMENT", "POINTS", "DESCRIPTION");
+            }
+        }
+    }
+
+    //Records a grade and warns when it exceeds the assignment maximum
+    private void grade(List<String> args) throws SQLException {
+        requireCount(args, 4, "grade <assignment> <username> <points>");
+        Gradebook.ClassInfo selected = requireSelected();
+        double points;
+        try {
+            points = Double.parseDouble(args.get(3));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("points must be a nonnegative number");
+        }
+        if (!Double.isFinite(points) || points < 0) {
+            throw new IllegalArgumentException("points must be a nonnegative number");
+        }
+        double maximum = gradebook.grade(selected, args.get(1), args.get(2), points);
+        output.printf("recorded %s points for %s on %s%n", args.get(3), args.get(2), args.get(1));
+        if (points > maximum) {
+            output.printf("warning: points exceed the assignment maximum of %s%n", maximum);
+        }
+    }
+
+    //Displays assignment grades, category subtotals and both overall grades
+    private void studentGrades(List<String> args) throws SQLException {
+        requireCount(args, 2, "student-grades <username>");
+        var rows = gradebook.report(Gradebook.STUDENT_GRADES, requireSelected(), args.get(1));
+        if (rows.isEmpty()) {
+            throw new IllegalArgumentException("student is not enrolled in the selected class");
+        }
+        List<String[]> detail = new ArrayList<>();
+        for (int i = 0; i < rows.size(); i++) {
+            String[] row = rows.get(i);
+            if (row[0] == null) {
+                break;
+            }
+            if (row[2] != null) {
+                detail.add(new String[]{row[0], row[2], row[4] == null ? "ungraded" : row[4], row[3], ""});
+            }
+            if (i + 1 == rows.size() || !row[0].equals(rows.get(i + 1)[0])) {
+                detail.add(new String[]{row[0], "Subtotal (weight " + row[1] + ")", row[5], row[6], row[7]});
+            }
+        }
+        printTable(detail, "CATEGORY", "ASSIGNMENT", "EARNED", "POSSIBLE", "ATTEMPTED");
+        String[] totals = rows.get(0);
+        output.printf("Total grade: %s%%%nAttempted grade: %s%n",
+                totals[8], totals[9] == null ? "n/a" : totals[9] + "%");
+    }
+
+    //Prints aligned columns and replaces missing values with n/a
+    private void printTable(List<String[]> rows, String... headers) {
+        if (rows.isEmpty()) {
+            output.println("(no rows)");
+            return;
+        }
+        int[] widths = new int[headers.length];
+        List<String[]> table = new ArrayList<>();
+        table.add(headers);
+        table.addAll(rows);
+        for (String[] row : table) {
+            for (int i = 0; i < widths.length; i++) {
+                widths[i] = Math.max(widths[i], row[i] == null ? 3 : row[i].length());
+            }
+        }
+        for (String[] row : table) {
+            for (int i = 0; i < widths.length; i++) {
+                output.printf("%-" + widths[i] + "s  ", row[i] == null ? "n/a" : row[i]);
+            }
+            output.println();
+        }
+    }
+
+    //Prints command usage for one command or the entire shell
     private void help(List<String> a) {
         if(a.size()>2) throw new IllegalArgumentException("usage: help [<command>]");
-        output.println("new-class <course> <term> <section> \"<description>\"");
-        output.println("list-classes | select-class <course> [<term>] [<section>] | show-class");
-        output.println("add-category <name> <weight>");
-        output.println("add-assignment <name> <category> <points> \"<description>\"");
-        output.println("add-student <username> [<student-id> <last> <first>] | quit | exit");
+        List<String> usage = List.of(
+                "new-class <course> <term> <section> \"<description>\"",
+                "list-classes", "select-class <course> [<term>] [<section>]", "show-class",
+                "show-categories", "add-category <name> <weight>", "show-assignments",
+                "add-assignment <name> <category> <points> \"<description>\"",
+                "add-student <username> [<student-id> <last> <first>]",
+                "show-students [<string>]", "grade <assignment> <username> <points>",
+                "student-grades <username>", "gradebook", "help [<command>]", "quit", "exit");
+        if (a.size() == 1) {
+            usage.forEach(output::println);
+            return;
+        }
+        String command = a.get(1);
+        String entry = usage.stream().filter(line -> line.equalsIgnoreCase(command)
+                || line.regionMatches(true, 0, command + " ", 0, command.length() + 1))
+                .findFirst().orElseThrow(() -> new IllegalArgumentException("unknown command '" + command + "'"));
+        output.println(entry);
     }
 
     //Returns the selected class or reports that no class is selected

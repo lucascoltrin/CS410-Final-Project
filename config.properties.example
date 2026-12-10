@@ -1,0 +1,3 @@
+jdbc.url=jdbc:mysql://localhost:3306/gradebook
+jdbc.user=your_mysql_username
+jdbc.password=your_mysql_password
